@@ -1,0 +1,13 @@
+{
+  "boothNumber": 4,
+  "teamName": "Team Name Here",
+  "projectTitle": "Full Project Title Here",
+  "topicTag": "Optics & Photonics",
+  "mentorName": "Prof. Mentor Name (optional)",
+  "abstract": "Write a concise summary of the project objectives, experimental or computational methodology, and key findings here.",
+  "members": [
+    { "name": "Student Lead Name", "rollNo": "ROLL001", "isLead": true },
+    { "name": "Second Member Name", "rollNo": "ROLL002" }
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=REPLACE_OR_DROP_demo.mp4_IN_THIS_FOLDER"
+}

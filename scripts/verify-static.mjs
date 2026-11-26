@@ -1,0 +1,69 @@
+/**
+ * Static GitHub Pages Build Verification (`npm run verify`)
+ * Verifies `out/` contains `.nojekyll`, `index.html`, `404.html`, every student
+ * project room HTML page generated from `./projects/`, Open Graph metadata,
+ * and every synced poster/video asset inside `out/project-media/`.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rootDir = process.cwd();
+const outDir = path.join(rootDir, 'out');
+const catalogPath = path.join(rootDir, 'src', 'generated', 'catalog.json');
+const expectedBasePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
+
+function assertFileExists(relPath) {
+  const full = path.join(outDir, relPath);
+  assert.ok(fs.existsSync(full), `Missing expected static file: out/${relPath}`);
+  return full;
+}
+
+function run() {
+  console.log(`Verifying static export in ${outDir} (basePath="${expectedBasePath}")...`);
+  assert.ok(fs.existsSync(outDir), 'Missing out/ directory. Run `npm run build` first.');
+
+  // Core GitHub Pages files
+  assertFileExists('.nojekyll');
+  assertFileExists('index.html');
+  assertFileExists('404.html');
+  assertFileExists('media/og-banner.png');
+
+  // Ensure registration & admin pages are fully removed
+  assert.ok(!fs.existsSync(path.join(outDir, 'register')), 'register/ should not exist');
+  assert.ok(!fs.existsSync(path.join(outDir, 'admin')), 'admin/ should not exist');
+
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  assert.ok(Array.isArray(catalog.projects) && catalog.projects.length > 0, 'Catalog has projects');
+
+  const hallHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  assert.ok(hallHtml.includes(catalog.settings.title), 'Home page includes exhibition title');
+
+  for (const project of catalog.projects) {
+    const roomHtmlPath = assertFileExists(`projects/${project.slug}/index.html`);
+    const roomHtml = fs.readFileSync(roomHtmlPath, 'utf8');
+
+    assert.ok(roomHtml.includes(project.projectTitle), `Room HTML contains title for ${project.slug}`);
+    assert.ok(roomHtml.includes(project.teamName), `Room HTML contains team name for ${project.slug}`);
+    assert.ok(roomHtml.includes('og:title'), `Room HTML includes Open Graph meta tags for ${project.slug}`);
+
+    if (project.posterUrl.startsWith('/')) {
+      assertFileExists(project.posterUrl.replace(/^\/+/, ''));
+      const expectedSrc = `${expectedBasePath}${project.posterUrl}`;
+      assert.ok(
+        roomHtml.includes(expectedSrc),
+        `Room HTML prefixes poster URL with basePath (${expectedSrc})`
+      );
+    }
+
+    if (project.videoType === 'file' && project.videoUrl.startsWith('/')) {
+      assertFileExists(project.videoUrl.replace(/^\/+/, ''));
+    }
+  }
+
+  console.log(
+    `ALL STATIC GITHUB PAGES CHECKS PASSED! (${catalog.projects.length} project rooms verified)`
+  );
+}
+
+run();

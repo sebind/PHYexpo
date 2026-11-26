@@ -1,0 +1,14 @@
+{
+  "boothNumber": 3,
+  "teamName": "Wavefront Lab",
+  "projectTitle": "3D-Printed 40 kHz Phased Ultrasonic Acoustic Levitator",
+  "topicTag": "Electronics & Instrumentation",
+  "mentorName": "Prof. A. Deshmukh",
+  "abstract": "We constructed a hemispherical 72-transducer 40 kHz ultrasonic array driven by phase-programmable H-bridge channels to trap millimeter-scale expanded polystyrene spheres and micro-droplets inside mid-air standing-wave pressure nodes without physical contact.",
+  "members": [
+    { "name": "Devansh Kulkarni", "rollNo": "PH22B011", "isLead": true },
+    { "name": "Priya Menon", "rollNo": "PH22B022" },
+    { "name": "Arjun Verma", "rollNo": "PH22B031" }
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=M7lc1UVf-VE"
+}

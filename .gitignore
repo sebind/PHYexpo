@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export output
+.next/
+out/
+next-env.d.ts
+
+# Auto-generated from ./projects/ at build time
+src/generated/
+public/project-media/
+
+# Local env files
+.env.local
+.env.*.local
+
+# Misc
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
