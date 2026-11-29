@@ -49,7 +49,7 @@ function run() {
     : {};
 
   const settings = {
-    title: String(rawSettings.title || 'Virtual Exhibition of Students Projects').trim(),
+    title: String(rawSettings.title || 'PhysXpo: A Virtual Exhibition of Student Physics Projects').trim(),
     subtitle: String(rawSettings.subtitle || 'Physics (23IM/IL102)').trim(),
     department: String(rawSettings.department || 'Department of Physics').trim(),
     institution: String(

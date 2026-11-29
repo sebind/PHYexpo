@@ -3,7 +3,7 @@
   "teamName": "Team 04",
   "projectTitle": "Hyperloop System",
   "topicTag": "Electromagnetism & Mechanics",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "This project showcases the design, construction, and experimental assessment of a 6-stage circular electromagnetic accelerator created as a tabletop model to illustrate the linear-to-circular propulsion mechanics of a Hyperloop system. In contrast to traditional mechanical-contact propulsion or microcontroller-based prototypes, the system utilizes a decentralized, self-governing optical-switching framework. Six identical enamel-coated copper solenoid coils are positioned at 60-degree intervals around a closed circular path formed by three parallel stainless-steel guide rails on a laser-cut acrylic baseplate. Each coil assembly incorporates a specialized circular printed circuit board (PCB) containing an infrared (IR) emitter–detector pair, an RU7088R N-channel power MOSFET, a flyback protection diode, and diagnostic LEDs. As a ferromagnetic steel bearing sphere enters the coil's opening and interrupts the IR beam, the local driver circuit immediately activates the solenoid to generate a forward magnetic reluctance pull and turns it off as the sphere moves past the optical midpoint, eliminating magnetic drag. Experimental tests validate dependable sequential stage activation, sparkless inductive switching, and continuous rotational acceleration of the steel sphere within the enclosed loop, confirming contactless pulsed electromagnetic propulsion for low-friction transportation systems.",
   "members": [
     { "name": "Arundhathi", "rollNo": "26IM004" },
     { "name": "Hareeni", "rollNo": "26IM008" },
