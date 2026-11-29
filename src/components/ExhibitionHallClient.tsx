@@ -222,18 +222,20 @@ export function ExhibitionHallClient({
                 </div>
 
                 {/* Booth Poster Preview Stage */}
-                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-slate-100/90 p-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-100/90">
                   {isPdfPoster ? (
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-slate-200/80 bg-gradient-to-br from-slate-50 via-blue-50/70 to-slate-100 p-5 text-center shadow-2xs">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0f2942] shadow-xs ring-1 ring-slate-200">
-                        <FileText className="h-6 w-6 text-blue-700" />
+                    <div className="flex h-full w-full p-3">
+                      <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-slate-200/80 bg-gradient-to-br from-slate-50 via-blue-50/70 to-slate-100 p-5 text-center shadow-2xs">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0f2942] shadow-xs ring-1 ring-slate-200">
+                          <FileText className="h-6 w-6 text-blue-700" />
+                        </div>
+                        <span className="font-editorial mt-3 line-clamp-2 text-sm font-bold text-[#0f2942]">
+                          {project.projectTitle}
+                        </span>
+                        <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+                          Interactive PDF Poster
+                        </span>
                       </div>
-                      <span className="font-editorial mt-3 line-clamp-2 text-sm font-bold text-[#0f2942]">
-                        {project.projectTitle}
-                      </span>
-                      <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-blue-700">
-                        Interactive PDF Poster
-                      </span>
                     </div>
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -241,7 +243,7 @@ export function ExhibitionHallClient({
                       src={posterSrc}
                       alt={`${project.projectTitle} poster`}
                       loading="lazy"
-                      className="max-h-full max-w-full rounded-md border border-slate-200/80 bg-white object-contain shadow-xs transition duration-500 group-hover:scale-[1.02]"
+                      className="h-full w-full bg-white object-cover object-top transition duration-500 group-hover:scale-[1.02]"
                     />
                   )}
                 </div>
