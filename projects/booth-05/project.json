@@ -1,0 +1,13 @@
+{
+  "boothNumber": 5,
+  "teamName": "Team 05",
+  "projectTitle": "ASTRA-X: Autonomous Space Exploration Rover",
+  "topicTag": "Robotics & Automation",
+  "abstract": "Project abstract will be updated soon.",
+  "members": [
+    { "name": "Vagula Barannan", "rollNo": "" },
+    { "name": "Rithish Kumat", "rollNo": "" },
+    { "name": "Ashwath Karthik T", "rollNo": "" }
+  ],
+  "videoUrl": ""
+}

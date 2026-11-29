@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
-import { withBasePath } from '@/lib/paths';
+import { formatTeamLabel, withBasePath } from '@/lib/paths';
 
 export interface ShareModalProps {
   isOpen: boolean;
@@ -95,6 +95,15 @@ export function ShareModal({
   const [resolvedUrl, setResolvedUrl] = useState('');
 
   useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const normalizedPath = withBasePath(sharePath);
       setResolvedUrl(`${window.location.origin}${normalizedPath}`);
@@ -162,10 +171,10 @@ export function ShareModal({
         const badgeText = (
           boothLabel ? `${exhibitionTitle}  •  ${boothLabel}` : exhibitionTitle
         ).toUpperCase();
-        ctx.font = '700 26px system-ui, -apple-system, sans-serif';
+        ctx.font = '700 22px system-ui, -apple-system, sans-serif';
         ctx.fillStyle = '#93c5fd';
         ctx.textAlign = 'center';
-        ctx.fillText(badgeText.slice(0, 52), 540, 154);
+        ctx.fillText(badgeText, 540, 154, 880);
 
         ctx.font = '600 32px Georgia, Cambria, serif';
         ctx.fillStyle = '#ffffff';
@@ -236,7 +245,7 @@ export function ShareModal({
         if (teamName) {
           ctx.fillStyle = '#1d4ed8';
           ctx.font = '700 34px system-ui, -apple-system, sans-serif';
-          ctx.fillText(`Presented by Team ${teamName}`, 540, textY + 18);
+          ctx.fillText(`Presented by ${formatTeamLabel(teamName)}`, 540, textY + 18);
           textY += 66;
         }
 
@@ -278,12 +287,20 @@ export function ShareModal({
         ctx.fillStyle = '#0f2942';
         ctx.font = '700 38px Georgia, Cambria, serif';
         ctx.fillText('Scan to Visit', 544, 1498);
-        ctx.fillText('Our Project Room', 544, 1548);
+        ctx.fillText(boothLabel ? 'Our Project Room' : 'Exhibition Hall', 544, 1548);
 
         ctx.fillStyle = '#475569';
         ctx.font = '500 25px system-ui, -apple-system, sans-serif';
-        ctx.fillText('Explore our poster, watch', 544, 1608);
-        ctx.fillText('the demo & ask questions.', 544, 1644);
+        ctx.fillText(
+          boothLabel ? 'Explore our poster, watch' : 'Explore student posters,',
+          544,
+          1608
+        );
+        ctx.fillText(
+          boothLabel ? 'the demo & ask questions.' : 'demos & project booths.',
+          544,
+          1644
+        );
 
         ctx.fillStyle = '#1d4ed8';
         ctx.font = '600 22px system-ui, -apple-system, sans-serif';
@@ -309,7 +326,7 @@ export function ShareModal({
   if (!isOpen) return null;
 
   const inviteMessage = boothLabel
-    ? `You're invited to visit ${teamName ? `Team ${teamName}'s` : 'our'} project "${title}" (${boothLabel}) at ${exhibitionTitle}! View our poster, watch the demo video, and ask questions:`
+    ? `You're invited to visit ${teamName ? `${formatTeamLabel(teamName)}'s` : 'our'} project "${title}" (${boothLabel}) at ${exhibitionTitle}! View our poster, watch the demo video, and ask questions:`
     : `Explore student research projects, posters, and demo videos at ${exhibitionTitle}:`;
 
   const whatsappHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(
@@ -392,7 +409,11 @@ export function ShareModal({
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
               <Share2 className="h-3.5 w-3.5" />
-              <span>Invite Visitors & Share Exhibition Room</span>
+              <span>
+                {boothLabel
+                  ? 'Invite Visitors & Share Project Room'
+                  : 'Invite Visitors & Share Exhibition Hall'}
+              </span>
             </div>
             <h2 className="font-editorial mt-1 text-lg font-bold text-[#0f2942] sm:text-xl">
               {title}

@@ -1,0 +1,15 @@
+{
+  "boothNumber": 4,
+  "teamName": "Team 04",
+  "projectTitle": "Hyperloop System",
+  "topicTag": "Electromagnetism & Mechanics",
+  "abstract": "Project abstract will be updated soon.",
+  "members": [
+    { "name": "Arundhathi", "rollNo": "26IM004" },
+    { "name": "Hareeni", "rollNo": "26IM008" },
+    { "name": "Varshini", "rollNo": "26IE008" },
+    { "name": "Subasree", "rollNo": "26IM020" },
+    { "name": "Ritu Aparnaa", "rollNo": "26IE006" }
+  ],
+  "videoUrl": ""
+}

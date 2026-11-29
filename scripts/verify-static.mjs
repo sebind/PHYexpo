@@ -38,10 +38,32 @@ function run() {
 
   const hallHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
   assert.ok(hallHtml.includes(catalog.settings.title), 'Home page includes exhibition title');
+  if (catalog.settings.subtitle) {
+    assert.ok(hallHtml.includes(catalog.settings.subtitle), 'Home page includes exhibition subtitle');
+  }
+  if (catalog.settings.department) {
+    assert.ok(hallHtml.includes(catalog.settings.department), 'Home page includes department name');
+  }
+  if (catalog.settings.institution) {
+    assert.ok(hallHtml.includes(catalog.settings.institution), 'Home page includes institution name');
+  }
+  if (catalog.settings.mentorName) {
+    assert.ok(hallHtml.includes(catalog.settings.mentorName), 'Home page includes mentor name');
+  }
+
+  if (expectedBasePath) {
+    const doubled = `${expectedBasePath}${expectedBasePath}`;
+    assert.ok(!hallHtml.includes(doubled), `Home page should not contain duplicated basePath (${doubled})`);
+  }
 
   for (const project of catalog.projects) {
     const roomHtmlPath = assertFileExists(`projects/${project.slug}/index.html`);
     const roomHtml = fs.readFileSync(roomHtmlPath, 'utf8');
+
+    if (expectedBasePath) {
+      const doubled = `${expectedBasePath}${expectedBasePath}`;
+      assert.ok(!roomHtml.includes(doubled), `Room HTML for ${project.slug} should not contain duplicated basePath (${doubled})`);
+    }
 
     assert.ok(roomHtml.includes(project.projectTitle), `Room HTML contains title for ${project.slug}`);
     assert.ok(roomHtml.includes(project.teamName), `Room HTML contains team name for ${project.slug}`);

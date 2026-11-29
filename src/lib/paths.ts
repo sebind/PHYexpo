@@ -17,6 +17,18 @@ export function withBasePath(assetPath: string): string {
   return `${BASE_PATH}${normalized}`;
 }
 
+export function withSiteUrl(assetPath: string): string {
+  const pathWithBase = withBasePath(assetPath);
+  if (/^https?:\/\//i.test(pathWithBase)) return pathWithBase;
+  if (!SITE_URL) return pathWithBase;
+  try {
+    const origin = new URL(SITE_URL).origin;
+    return `${origin}${pathWithBase}`;
+  } catch {
+    return pathWithBase;
+  }
+}
+
 function extractYouTubeEmbedUrl(rawUrl: string): string | null {
   try {
     const parsed = new URL(rawUrl.trim());
@@ -65,6 +77,12 @@ function extractGoogleDriveEmbedUrl(rawUrl: string): string | null {
   } catch {
     return null;
   }
+}
+
+export function formatTeamLabel(teamName: string): string {
+  const trimmed = teamName.trim();
+  if (!trimmed) return '';
+  return /^team\b/i.test(trimmed) ? trimmed : `Team ${trimmed}`;
 }
 
 export function resolveVideoSource(

@@ -1,31 +1,14 @@
 {
   "boothNumber": 1,
-  "teamName": "Photon Pioneers",
-  "projectTitle": "Automated Michelson Interferometer for Nanometer Thermal Expansion",
-  "topicTag": "Optics & Photonics",
-  "mentorName": "Prof. R. Venkataraman",
-  "abstract": "We designed and calibrated a compact laser Michelson interferometer coupled to a high-speed linear photodiode array and microcontroller fringe counter. By tracking real-time interference fringe shifts under controlled resistive heating, our setup resolves linear thermal expansion coefficients of copper and aluminum rods with sub-100 nm precision.",
+  "teamName": "Team 01",
+  "projectTitle": "Camera Assisted Seed Sowing Machine",
+  "topicTag": "Robotics & Automation",
+  "abstract": "Project abstract will be updated soon.",
   "members": [
-    { "name": "Aditi Rao", "rollNo": "PH22B004", "isLead": true },
-    { "name": "Rohan Mehta", "rollNo": "PH22B019" },
-    { "name": "Sneha Iyer", "rollNo": "PH22B027" }
+    { "name": "Sarvesh S", "rollNo": "26IA004" },
+    { "name": "Akhil Santhosh Kumar V", "rollNo": "26IM002" },
+    { "name": "Anjaney Singh", "rollNo": "26IA001" },
+    { "name": "S K Achuthakrishna", "rollNo": "26IM001" }
   ],
-  "videoUrl": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
-  "initialComments": [
-    {
-      "id": "seed-1",
-      "authorName": "Dr. Vivek Anand",
-      "content": "Impressive fringe stability! How did you compensate for ambient air currents along the laser path?",
-      "isTeamReply": false,
-      "createdAt": "2026-11-26T10:15:00Z"
-    },
-    {
-      "id": "seed-2",
-      "parentId": "seed-1",
-      "authorName": "Aditi Rao",
-      "content": "Thank you! Enclosing both interferometer arms inside clear acrylic baffles reduced phase drift by nearly 80%.",
-      "isTeamReply": true,
-      "createdAt": "2026-11-26T10:40:00Z"
-    }
-  ]
+  "videoUrl": ""
 }

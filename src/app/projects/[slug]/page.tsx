@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProjectRoomClient } from '@/components/ProjectRoomClient';
 import { getAllProjects, getProjectBySlug, getSettings } from '@/lib/catalog';
-import { withBasePath } from '@/lib/paths';
+import { formatTeamLabel, withSiteUrl } from '@/lib/paths';
 
 export function generateStaticParams() {
   return getAllProjects().map((project) => ({
@@ -28,13 +28,13 @@ export async function generateMetadata({
 
   const boothPrefix = `Booth #${String(project.boothNumber).padStart(2, '0')} — `;
   const fullTitle = `${boothPrefix}${project.projectTitle}`;
-  const description = `Team ${project.teamName} • ${project.abstract.slice(0, 180)}${
+  const description = `${formatTeamLabel(project.teamName)} • ${project.abstract.slice(0, 180)}${
     project.abstract.length > 180 ? '...' : ''
   }`;
   const ogImageUrl =
     project.posterType === 'image'
-      ? withBasePath(project.posterUrl)
-      : withBasePath('/media/og-banner.png');
+      ? withSiteUrl(project.posterUrl)
+      : withSiteUrl('/media/og-banner.png');
 
   return {
     title: fullTitle,

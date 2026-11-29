@@ -1,7 +1,9 @@
 {
-  "title": "ProPhys26 Virtual Exhibition",
-  "subtitle": "Interactive Showcase of Student Research, Prototypes & Experimental Demonstrations",
-  "institution": "Department of Physics & Applied Sciences",
+  "title": "Virtual Exhibition of Students Projects",
+  "subtitle": "Physics (23IM/IL102)",
+  "department": "Department of Physics",
+  "institution": "PSG Institute of Advanced Studies, Coimbatore",
+  "mentorName": "Dr. Sebin Devasia",
   "bannerText": "",
   "comments": {
     "provider": "local",

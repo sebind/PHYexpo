@@ -1,9 +1,9 @@
 'use client';
 
-import { ArrowLeft, Film, GraduationCap, Heart, Share2, Users } from 'lucide-react';
+import { ArrowLeft, Film, Heart, Share2, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { resolveVideoSource } from '@/lib/paths';
+import { formatTeamLabel, resolveVideoSource } from '@/lib/paths';
 import type { ExhibitionSettings, Project } from '@/lib/types';
 import { CommentsSection } from './CommentsSection';
 import { PosterViewer } from './PosterViewer';
@@ -76,14 +76,8 @@ export function ProjectRoomClient({
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#0f2942]">
                 <Users className="h-4 w-4 text-blue-700" />
-                Team {project.teamName}
+                {formatTeamLabel(project.teamName)}
               </span>
-              {project.mentorName && (
-                <span className="inline-flex items-center gap-1.5 text-slate-600">
-                  <GraduationCap className="h-4 w-4 text-blue-700" />
-                  Mentor: <strong className="text-slate-900">{project.mentorName}</strong>
-                </span>
-              )}
             </div>
           </div>
 
@@ -126,11 +120,13 @@ export function ProjectRoomClient({
                 <span>Project Demo Video</span>
               </div>
               <span className="text-[11px] font-medium text-slate-500">
-                {project.videoType === 'youtube'
-                  ? 'YouTube Stream'
-                  : project.videoType === 'drive'
-                    ? 'Google Drive Video'
-                    : 'Direct Exhibition Video'}
+                {video.mode === 'invalid'
+                  ? 'Coming Soon'
+                  : project.videoType === 'youtube'
+                    ? 'YouTube Stream'
+                    : project.videoType === 'drive'
+                      ? 'Google Drive Video'
+                      : 'Direct Exhibition Video'}
               </span>
             </div>
 
@@ -203,15 +199,17 @@ export function ProjectRoomClient({
                       <span className="truncate text-sm font-bold text-slate-900">
                         {member.name}
                       </span>
-                      {i === 0 && (
+                      {member.isLead && (
                         <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800">
                           Lead
                         </span>
                       )}
                     </div>
-                    <div className="mt-0.5 text-xs font-mono text-slate-500">
-                      Roll No: {member.rollNo}
-                    </div>
+                    {member.rollNo && (
+                      <div className="mt-0.5 text-xs font-mono text-slate-500">
+                        Roll No: {member.rollNo}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}

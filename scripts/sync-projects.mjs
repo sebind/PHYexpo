@@ -49,14 +49,13 @@ function run() {
     : {};
 
   const settings = {
-    title: String(rawSettings.title || 'ProPhys26 Virtual Exhibition').trim(),
-    subtitle: String(
-      rawSettings.subtitle ||
-        'Interactive Showcase of Student Research, Prototypes & Experimental Demonstrations'
-    ).trim(),
+    title: String(rawSettings.title || 'Virtual Exhibition of Students Projects').trim(),
+    subtitle: String(rawSettings.subtitle || 'Physics (23IM/IL102)').trim(),
+    department: String(rawSettings.department || 'Department of Physics').trim(),
     institution: String(
-      rawSettings.institution || 'Department of Physics & Applied Sciences'
+      rawSettings.institution || 'PSG Institute of Advanced Studies, Coimbatore'
     ).trim(),
+    mentorName: String(rawSettings.mentorName || '').trim(),
     bannerText: String(rawSettings.bannerText || '').trim(),
     comments: {
       provider: rawSettings.comments?.provider || 'local',
@@ -158,11 +157,11 @@ function run() {
 
     const members = Array.isArray(meta.members)
       ? meta.members
-          .map((m, i) => ({
+          .map((m) => ({
             name: String(m?.name || '').trim(),
             rollNo: String(m?.rollNo || '').trim(),
             ...(m?.email ? { email: String(m.email).trim() } : {}),
-            ...(i === 0 || m?.isLead ? { isLead: true } : {}),
+            ...(m?.isLead ? { isLead: true } : {}),
           }))
           .filter((m) => m.name.length > 0)
       : [];

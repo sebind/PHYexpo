@@ -1,13 +1,12 @@
 {
   "boothNumber": 2,
-  "teamName": "Cosmic Ray Collective",
-  "projectTitle": "Portable Dual-Scintillator Cosmic Ray Muon Zenith Angle Telescope",
-  "topicTag": "Astrophysics & Cosmology",
-  "mentorName": "Prof. S. Chatterjee",
-  "abstract": "Using two plastic scintillator paddles coupled to silicon photomultipliers (SiPMs) and a nanosecond coincidence logic circuit, we measured sea-level cosmic-ray muon flux across zenith angles from 0 to 75 degrees and experimentally verified the cos^2(theta) atmospheric attenuation profile.",
+  "teamName": "Team 02",
+  "projectTitle": "Password Door Lock System Using Arduino",
+  "topicTag": "Electronics & Embedded Systems",
+  "abstract": "Project abstract will be updated soon.",
   "members": [
-    { "name": "Karthik Nair", "rollNo": "PH22B008", "isLead": true },
-    { "name": "Meera Krishnan", "rollNo": "PH22B015" }
+    { "name": "Preetham", "rollNo": "" },
+    { "name": "Dhayalan", "rollNo": "" }
   ],
-  "videoUrl": "https://www.youtube.com/watch?v=M7lc1UVf-VE"
+  "videoUrl": ""
 }

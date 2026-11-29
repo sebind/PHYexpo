@@ -10,7 +10,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { withBasePath } from '@/lib/paths';
 import type { PosterType } from '@/lib/types';
 
@@ -26,6 +26,15 @@ export function PosterViewer({
   const [zoom, setZoom] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxZoom, setLightboxZoom] = useState(1);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
   const resolvedUrl = withBasePath(posterUrl);
   const isPdf = posterType === 'pdf';
@@ -48,6 +57,7 @@ export function PosterViewer({
                   onClick={() => setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
                   disabled={zoom <= 1}
                   title="Zoom out"
+                  aria-label="Zoom out"
                   className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:border-blue-300 hover:text-[#0f2942] disabled:opacity-40"
                 >
                   <ZoomOut className="h-3.5 w-3.5" />
@@ -60,6 +70,7 @@ export function PosterViewer({
                   onClick={() => setZoom((z) => Math.min(3, Number((z + 0.25).toFixed(2))))}
                   disabled={zoom >= 3}
                   title="Zoom in"
+                  aria-label="Zoom in"
                   className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:border-blue-300 hover:text-[#0f2942] disabled:opacity-40"
                 >
                   <ZoomIn className="h-3.5 w-3.5" />
@@ -69,6 +80,7 @@ export function PosterViewer({
                     type="button"
                     onClick={() => setZoom(1)}
                     title="Reset zoom"
+                    aria-label="Reset zoom"
                     className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:border-blue-300 hover:text-[#0f2942]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
@@ -189,6 +201,7 @@ export function PosterViewer({
               <button
                 type="button"
                 onClick={() => setLightboxOpen(false)}
+                aria-label="Close fullscreen poster preview"
                 className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
               >
                 <X className="h-5 w-5" />

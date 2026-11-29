@@ -347,13 +347,8 @@ export function CommentsSection({
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-200/80 bg-blue-50/60 px-4 py-3 text-xs text-slate-700">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
             <p className="leading-relaxed">
-              Comments posted here are saved in this browser for preview. To sync comments across
-              all external visitors on GitHub Pages (visitors enter only their name, no login
-              required), add a free <strong className="text-[#0f2942]">Cusdis App ID</strong> inside{' '}
-              <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[#0f2942]">
-                projects/exhibition.json
-              </code>
-              .
+              Share your questions or feedback for the student team below. Notes posted here are
+              saved locally in this browser.
             </p>
           </div>
 

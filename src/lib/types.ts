@@ -47,7 +47,9 @@ export interface CommentWidgetConfig {
 export interface ExhibitionSettings {
   title: string;
   subtitle: string;
+  department: string;
   institution: string;
+  mentorName: string;
   bannerText: string;
   comments: CommentWidgetConfig;
 }
@@ -55,10 +57,4 @@ export interface ExhibitionSettings {
 export interface ExhibitionData {
   settings: ExhibitionSettings;
   projects: Project[];
-}
-
-export interface HallStats {
-  boothCount: number;
-  totalMembers: number;
-  topicCount: number;
 }

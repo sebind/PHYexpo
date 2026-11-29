@@ -4,8 +4,9 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Building2,
   FileText,
-  Film,
+  GraduationCap,
   Search,
   Share2,
   Sparkles,
@@ -14,17 +15,15 @@ import {
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { withBasePath } from '@/lib/paths';
-import type { ExhibitionSettings, HallStats, Project } from '@/lib/types';
+import type { ExhibitionSettings, Project } from '@/lib/types';
 import { ShareModal } from './ShareModal';
 
 export function ExhibitionHallClient({
   settings,
   initialProjects,
-  stats,
 }: {
   settings: ExhibitionSettings;
   initialProjects: Project[];
-  stats: HallStats;
 }) {
   const [search, setSearch] = useState('');
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
@@ -72,16 +71,26 @@ export function ExhibitionHallClient({
 
         <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#0f2942]">
-              <BookOpen className="h-3.5 w-3.5 text-blue-700" />
-              <span>{settings.institution}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              {settings.department && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#0f2942]">
+                  <BookOpen className="h-3.5 w-3.5 text-blue-700" />
+                  <span>{settings.department}</span>
+                </div>
+              )}
+              {settings.institution && (
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-slate-700">
+                  <Building2 className="h-3.5 w-3.5 text-blue-700" />
+                  <span>{settings.institution}</span>
+                </div>
+              )}
             </div>
 
             <h1 className="font-editorial mt-4 text-3xl font-bold tracking-tight text-[#0f2942] sm:text-5xl">
               {settings.title}
             </h1>
 
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-3 max-w-2xl text-lg font-medium leading-relaxed text-slate-600 sm:text-xl">
               {settings.subtitle}
             </p>
 
@@ -97,35 +106,21 @@ export function ExhibitionHallClient({
             </div>
           </div>
 
-          {/* Exhibition Metrics */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:shrink-0">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-3.5 text-center">
-              <div className="font-editorial text-2xl font-bold text-[#0f2942]">
-                {stats.boothCount}
+          {settings.mentorName && (
+            <div className="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-slate-50/90 px-5 py-4 lg:shrink-0">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0f2942] text-white shadow-xs">
+                <GraduationCap className="h-5 w-5" />
               </div>
-              <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Project Rooms
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-3.5 text-center">
-              <div className="font-editorial text-2xl font-bold text-blue-700">
-                {stats.totalMembers}
-              </div>
-              <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Presenters
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Faculty Mentor
+                </div>
+                <div className="font-editorial mt-0.5 text-lg font-bold text-[#0f2942]">
+                  {settings.mentorName}
+                </div>
               </div>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-3.5 text-center">
-              <div className="font-editorial text-2xl font-bold text-amber-700">
-                {stats.topicCount}
-              </div>
-              <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Tracks
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -153,7 +148,7 @@ export function ExhibitionHallClient({
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#0f2942]'
               }`}
             >
-              All Rooms ({initialProjects.length})
+              All Rooms
             </button>
             {availableTags.map((tag) => (
               <button
@@ -183,8 +178,7 @@ export function ExhibitionHallClient({
             Exhibition Hall Opening Soon
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-600">
-            Add student project folders inside <code className="font-mono">projects/</code> and
-            push to GitHub to publish booths automatically.
+            Student project booths will be published here shortly.
           </p>
         </section>
       ) : filteredProjects.length === 0 ? (
@@ -216,10 +210,21 @@ export function ExhibitionHallClient({
                 href={`/projects/${project.slug}/`}
                 className="academic-card group relative flex flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
               >
-                {/* Booth Media Thumbnail Stage */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                {/* Booth Card Top Bar */}
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-slate-50/90 px-3.5 py-2.5">
+                  <span className="rounded-lg bg-[#0f2942] px-2.5 py-1 text-xs font-bold tracking-wider text-white shadow-2xs">
+                    {boothLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-2xs">
+                    <FileText className="h-3 w-3 text-blue-700" />
+                    Project Poster
+                  </span>
+                </div>
+
+                {/* Booth Poster Preview Stage */}
+                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-slate-100 bg-slate-100/90 p-3">
                   {isPdfPoster ? (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/70 to-slate-100 p-6 text-center">
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-slate-200/80 bg-gradient-to-br from-slate-50 via-blue-50/70 to-slate-100 p-5 text-center shadow-2xs">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0f2942] shadow-xs ring-1 ring-slate-200">
                         <FileText className="h-6 w-6 text-blue-700" />
                       </div>
@@ -227,7 +232,7 @@ export function ExhibitionHallClient({
                         {project.projectTitle}
                       </span>
                       <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-blue-700">
-                        Interactive PDF Poster Inside
+                        Interactive PDF Poster
                       </span>
                     </div>
                   ) : (
@@ -236,20 +241,9 @@ export function ExhibitionHallClient({
                       src={posterSrc}
                       alt={`${project.projectTitle} poster`}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                      className="max-h-full max-w-full rounded-md border border-slate-200/80 bg-white object-contain shadow-xs transition duration-500 group-hover:scale-[1.02]"
                     />
                   )}
-
-                  {/* Top Badges */}
-                  <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-                    <span className="rounded-lg bg-[#0f2942]/92 px-2.5 py-1 text-xs font-bold tracking-wider text-white shadow-xs backdrop-blur-xs">
-                      {boothLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-xs backdrop-blur-xs">
-                      <Film className="h-3 w-3 text-blue-700" />
-                      Demo Video
-                    </span>
-                  </div>
                 </div>
 
                 {/* Booth Body */}
@@ -283,7 +277,7 @@ export function ExhibitionHallClient({
                   {/* Card Footer */}
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5">
                     <span className="truncate text-xs font-medium text-slate-500">
-                      {project.mentorName ? `Guide: ${project.mentorName}` : 'Poster & Video Booth'}
+                      Poster &amp; Video Booth
                     </span>
 
                     <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#0f2942] transition group-hover:translate-x-0.5 group-hover:text-blue-700">

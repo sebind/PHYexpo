@@ -10,7 +10,7 @@ Everything you collect from your 7–8 student teams goes inside the top-level *
 
 ```text
 projects/
-├── exhibition.json         # Event title, subtitle, department & visitor Q&A widget ID
+├── exhibition.json         # Event title, subtitle, department, institute, mentor & Q&A widget ID
 ├── _template/              # Blank template folder (ignored automatically by build)
 │   └── project.json
 ├── booth-01/               # One folder per student team (any folder name works!)
@@ -26,7 +26,7 @@ projects/
 ### How to Add a New Team (30 Seconds)
 1. Copy `projects/_template/` to a new folder, e.g. `projects/booth-04/`.
 2. Edit `projects/booth-04/project.json` with the team's details:
-   - `boothNumber`, `teamName`, `projectTitle`, `topicTag`, `mentorName` (optional), `abstract`
+   - `boothNumber`, `teamName`, `projectTitle`, `topicTag`, `abstract`
    - `members`: list of `{ "name": "...", "rollNo": "...", "isLead": true }`
    - `videoUrl`: paste a **YouTube** or **Google Drive** video link — **or** omit `videoUrl` and simply drop `demo.mp4` (or `.webm`) inside `projects/booth-04/`!
 3. Drop the team's poster (`poster.png`, `poster.jpg`, `poster.webp`, or `poster.pdf`) into `projects/booth-04/`.

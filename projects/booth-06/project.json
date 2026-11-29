@@ -1,0 +1,15 @@
+{
+  "boothNumber": 6,
+  "teamName": "Team 06",
+  "projectTitle": "Wind Tunnels",
+  "topicTag": "Aerodynamics & Mechanics",
+  "abstract": "Project abstract will be updated soon.",
+  "members": [
+    { "name": "Mohsin Zuzar", "rollNo": "" },
+    { "name": "Krithik Selvam", "rollNo": "" },
+    { "name": "Sharvesh Balachandran", "rollNo": "" },
+    { "name": "Tharakeshvar", "rollNo": "" },
+    { "name": "Kunal Shah", "rollNo": "" }
+  ],
+  "videoUrl": ""
+}

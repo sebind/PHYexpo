@@ -3,7 +3,6 @@
   "teamName": "Team Name Here",
   "projectTitle": "Full Project Title Here",
   "topicTag": "Optics & Photonics",
-  "mentorName": "Prof. Mentor Name (optional)",
   "abstract": "Write a concise summary of the project objectives, experimental or computational methodology, and key findings here.",
   "members": [
     { "name": "Student Lead Name", "rollNo": "ROLL001", "isLead": true },

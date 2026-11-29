@@ -21,7 +21,7 @@ export function Navbar({ settings }: { settings: ExhibitionSettings }) {
               {settings.title}
             </div>
             <div className="hidden truncate text-xs font-medium text-slate-500 sm:block">
-              {settings.institution}
+              {[settings.department, settings.institution].filter(Boolean).join(' • ')}
             </div>
           </div>
         </Link>
