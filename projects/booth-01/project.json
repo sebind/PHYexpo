@@ -3,7 +3,7 @@
   "teamName": "Team 01",
   "projectTitle": "Camera Assisted Seed Sowing Machine",
   "topicTag": "Robotics & Automation",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "Sowing seeds by hand is slow. It takes a lot of work. It also makes plants grow in places. Some machines that do this work are expensive. They need motors or a phone to work. This project is about making a machine that's not expensive. It is pushed by a person. Can plant seeds in even spaces. The machine uses a wheel with an IR encoder to measure how far it has gone. It also uses a sensor to look ahead at the ground. An Arduino Uno tells the person to stop when it's time for the next seed. Then a cam helps a servo-driven arm dig a hole, drop one seed and cover it with soil. This machine is a choice for small farmers and people who grow food in their kitchens.",
   "members": [
     { "name": "Sarvesh S", "rollNo": "26IA004" },
     { "name": "Akhil Santhosh Kumar V", "rollNo": "26IM002" },

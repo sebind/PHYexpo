@@ -1,0 +1,14 @@
+{
+  "boothNumber": 7,
+  "teamName": "Team 07",
+  "projectTitle": "Quadcopter",
+  "topicTag": "Aerodynamics & Mechanics",
+  "abstract": "Project abstract will be updated soon.",
+  "members": [
+    { "name": "Yeshwant", "rollNo": "26IE009" },
+    { "name": "Ishan", "rollNo": "26IM009" },
+    { "name": "Nanda Kishore", "rollNo": "26IM014" },
+    { "name": "Prasanna", "rollNo": "26IM025" }
+  ],
+  "videoUrl": ""
+}
