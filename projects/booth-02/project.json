@@ -3,10 +3,10 @@
   "teamName": "Team 02",
   "projectTitle": "Password Door Lock System Using Arduino",
   "topicTag": "Electronics & Embedded Systems",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "The Password Door Lock System Using Arduino is a microcontroller-based security system designed to provide controlled access through password authentication. The system uses an Arduino UNO as its central controller, a 4×4 matrix keypad for password entry, a 16×2 LCD for user interaction, a servo motor for door-lock actuation, and a buzzer for audio feedback. When powered on, the system prompts the user to enter a password through the keypad. The Arduino compares the entered password with the predefined password stored in its memory. If the password is correct, the servo motor activates the locking mechanism to unlock the door, allowing access. If an incorrect password is entered, the system generates an alert through the buzzer and denies access. The LCD provides visual feedback throughout the authentication process, guiding the user and indicating the system status. This project demonstrates the practical integration of microcontroller programming, peripheral interfacing, embedded-system logic, and electromechanical control to develop a simple, cost-effective, and reliable electronic access-control prototype. It provides students with hands-on experience in Arduino programming, circuit implementation, system prototyping, and problem-solving, while introducing the fundamental concepts of automated security systems.",
   "members": [
-    { "name": "Preetham", "rollNo": "" },
-    { "name": "Dhayalan", "rollNo": "" }
+    { "name": "Preetham J", "rollNo": "26IM015" },
+    { "name": "Dhayalan V", "rollNo": "26IM006" }
   ],
   "videoUrl": ""
 }
