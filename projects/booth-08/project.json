@@ -1,0 +1,15 @@
+{
+  "boothNumber": 8,
+  "teamName": "Team 08",
+  "projectTitle": "Smart Driver Safety System: Real-Time Alcohol Detection",
+  "topicTag": "Electronics & Embedded Systems",
+  "abstract": "Road traffic accidents caused by driving under the influence (DUI) of alcohol remain a major global safety concern. Traditional police checkpoints are reactive rather than proactive. This project presents an automated Anti-Drunken Driving System integrated directly into the vehicle's cabin. Using multiple alcohol gas sensors strategically placed to capture ambient breath and driver proximity, the system continuously monitors the cabin air quality. If the alcohol concentration surpasses a predefined safety threshold, the system triggers local visual and audible warnings and can be expanded to cut off the vehicle’s ignition system or slow down the car.\n\nThe four MQ-3 sensors continuously monitor the air inside the vehicle cabin. As alcohol molecules come into contact with the sensor's heating element, the resistance changes, altering the analog voltage output. These sensors will be placed in 4 different places inside the cabin and it detects alcohol content through our sweat or breath air. But it needs to be tested more and improved to be commercialized. It is actually a cheap and best solution but it requires more time and trial and error methods to be made because no mistake should happen due to lack of testing and trail and error in prototype.",
+  "members": [
+    { "name": "Pavan", "rollNo": "26IA002" },
+    { "name": "Sri Muguntha", "rollNo": "26IM019" },
+    { "name": "Karan", "rollNo": "26IE004" },
+    { "name": "Sanjay", "rollNo": "26IM017" },
+    { "name": "Abdul Jabbar", "rollNo": "26IE001" }
+  ],
+  "videoUrl": ""
+}
