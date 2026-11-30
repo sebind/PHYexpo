@@ -3,7 +3,7 @@
   "teamName": "Team 03",
   "projectTitle": "Design and Assembly of a Mini Lightweight Drone / Quadcopter",
   "topicTag": "Aerodynamics & Mechanics",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "This project focuses on designing and assembling a lightweight quadcopter/drone that is capable of carrying a 1kg payload while maintaining stable flight. The primary objective is to achieve a high thrust to weight ratio while minimizing the drone’s overall mass by selecting suitable motors and propellers. This project applies basic physics fundamentals such as Newton’s laws of motion, gravitational force, rotational motion, and thrust generation. After the assembly of the drone, the motor rpm, total thrust, mass, and power consumption will be examined after evaluating the drone’s performance. The experimental calculations will be compared with the theoretical calculations to determine whether the proposed design meets the requirements while maintaining power efficiency and flight stability.",
   "members": [
     { "name": "Vaitheeswaran Manivannan", "rollNo": "26IM023" },
     { "name": "Akash Senthilbabu", "rollNo": "26IE003" },

@@ -3,7 +3,7 @@
   "teamName": "Team 06",
   "projectTitle": "Wind Tunnels",
   "topicTag": "Aerodynamics & Mechanics",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "Experimental validation of aerodynamic behavior often requires accessible, localized testing facilities that can deliver stable, low-turbulence airflow. This project details the design, fabrication, and testing of a sub-sonic wind tunnel built to evaluate aerodynamic drag and flow patterns on small-scale test models. The facility features a contraction cone, a clear acrylic test section, and a diffuser driven by a variable-speed axial fan system, managed using custom microcontrollers for precise airspeed control. Flow quality was characterized using pitot-static tube sensors, smoke visualization, and differential pressure measurements across varying flow velocities. Initial results confirm a uniform velocity profile within the test section, achieving maximum speeds of 10.5 m/s with a turbulence intensity below 2.8%. By providing a cost-effective, repeatable environment for flow analysis, this wind tunnel serves as a reliable platform for evaluating vehicle models, airfoils, and educational aerodynamic demonstrations.",
   "members": [
     { "name": "Mohsin Zuzar", "rollNo": "" },
     { "name": "Krithik Selvam", "rollNo": "" },
