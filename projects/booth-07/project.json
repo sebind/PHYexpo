@@ -3,7 +3,7 @@
   "teamName": "Team 07",
   "projectTitle": "Quadcopter",
   "topicTag": "Aerodynamics & Mechanics",
-  "abstract": "Project abstract will be updated soon.",
+  "abstract": "A quadrocopter is a multirotor aircraft that uses four independently driven propellers to generate and control thrust. This project studies the physical principles behind quadrocopter flight, including Newton’s laws of motion, torque, angular momentum, thrust generation, stability, and feedback control. The report examines the major components of a quadrocopter such as the frame, brushless motors, propellers, electronic speed controllers, flight controller, battery, and inertial sensors. A simplified system model is developed to explain how changes in the speed of individual rotors produce lift, roll, pitch, and yaw. The project also considers the relationship between thrust and vehicle weight, power consumption, control requirements, and practical limitations. The study shows how fundamental physics is integrated with electronic control systems to achieve stable flight and maneuverability.",
   "members": [
     { "name": "Yeshwant", "rollNo": "26IE009" },
     { "name": "Ishan", "rollNo": "26IM009" },
