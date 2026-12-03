@@ -29,7 +29,8 @@ function findMediaFile(dir, allowedExts, preferredPrefix) {
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .filter((name) => allowedExts.includes(path.extname(name).toLowerCase()));
+    .filter((name) => allowedExts.includes(path.extname(name).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b));
 
   if (files.length === 0) return null;
   const preferred = files.find((name) =>
@@ -80,6 +81,7 @@ function run() {
 
   const projects = [];
   const seenSlugs = new Set();
+  const seenBoothNumbers = new Set();
 
   folderEntries.forEach((folder, idx) => {
     const folderPath = path.join(projectsDir, folder.name);
@@ -90,6 +92,14 @@ function run() {
     }
 
     const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+    if (!meta.projectTitle || !String(meta.projectTitle).trim()) {
+      throw new Error(`Missing required "projectTitle" in projects/${folder.name}/project.json`);
+    }
+    const boothNumber = Number(meta.boothNumber) || idx + 1;
+    if (seenBoothNumbers.has(boothNumber)) {
+      console.warn(`Warning: duplicate boothNumber ${boothNumber} in projects/${folder.name}`);
+    }
+    seenBoothNumbers.add(boothNumber);
     const slug = String(meta.slug || folder.name)
       .toLowerCase()
       .replace(/[^a-z0-9-]+/g, '-')

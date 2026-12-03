@@ -1,6 +1,6 @@
-# ProPhys26 Virtual Exhibition Room (GitHub Pages)
+# PhysXpo: Virtual Exhibition Room (GitHub Pages)
 
-A clean, lightweight, academic **Virtual Exhibition Room** built for **GitHub Pages**. Simply drop each student team's folder into `projects/`, push to GitHub, and GitHub Actions automatically builds and publishes every virtual project room.
+A clean, lightweight, academic **Virtual Exhibition Room** for **Physics (23IM/IL102)** at the **Department of Physics, PSG Institute of Advanced Studies, Coimbatore**, built for **GitHub Pages** (`https://sebind.github.io/physxpo/`). Simply drop each student team's folder into `projects/`, push to GitHub, and GitHub Actions automatically builds, verifies, and publishes every virtual project room.
 
 ---
 

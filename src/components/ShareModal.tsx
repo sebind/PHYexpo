@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import QRCode from 'qrcode';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatTeamLabel, withBasePath } from '@/lib/paths';
 
 export interface ShareModalProps {
@@ -93,14 +93,26 @@ export function ShareModal({
   const [storyDataUrl, setStoryDataUrl] = useState<string | null>(null);
   const [generatingCard, setGeneratingCard] = useState(false);
   const [resolvedUrl, setResolvedUrl] = useState('');
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   useEffect(() => {
@@ -167,14 +179,17 @@ export function ShareModal({
         ctx.fillStyle = '#d97706';
         ctx.fillRect(64, 260, 952, 6);
 
-        // Header text
+        // Header text (keep concise brand name so long titles never squeeze horizontally)
+        const shortExhibitionName = exhibitionTitle.includes(':')
+          ? exhibitionTitle.split(':')[0].trim()
+          : exhibitionTitle;
         const badgeText = (
-          boothLabel ? `${exhibitionTitle}  •  ${boothLabel}` : exhibitionTitle
+          boothLabel ? `${shortExhibitionName}  •  ${boothLabel}` : shortExhibitionName
         ).toUpperCase();
-        ctx.font = '700 22px system-ui, -apple-system, sans-serif';
+        ctx.font = '700 24px system-ui, -apple-system, sans-serif';
         ctx.fillStyle = '#93c5fd';
         ctx.textAlign = 'center';
-        ctx.fillText(badgeText, 540, 154, 880);
+        ctx.fillText(badgeText, 540, 154, 860);
 
         ctx.font = '600 32px Georgia, Cambria, serif';
         ctx.fillStyle = '#ffffff';
@@ -304,8 +319,8 @@ export function ShareModal({
 
         ctx.fillStyle = '#1d4ed8';
         ctx.font = '600 22px system-ui, -apple-system, sans-serif';
-        const cleanDisplayUrl = resolvedUrl.replace(/^https?:\/\//, '').slice(0, 34);
-        ctx.fillText(cleanDisplayUrl, 544, 1702);
+        const cleanDisplayUrl = resolvedUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+        ctx.fillText(cleanDisplayUrl, 544, 1702, 368);
 
         if (!cancelled) {
           setStoryDataUrl(canvas.toDataURL('image/png'));
@@ -340,12 +355,36 @@ export function ShareModal({
   )}&quote=${encodeURIComponent(inviteMessage)}`;
 
   const handleCopyLink = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(resolvedUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(resolvedUrl);
+        ok = true;
+      }
     } catch {
-      // ignore clipboard restrictions
+      ok = false;
+    }
+
+    if (!ok) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = resolvedUrl;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch {
+        ok = false;
+      }
+    }
+
+    if (ok) {
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
     }
   };
 
@@ -398,6 +437,9 @@ export function ShareModal({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -415,7 +457,10 @@ export function ShareModal({
                   : 'Invite Visitors & Share Exhibition Hall'}
               </span>
             </div>
-            <h2 className="font-editorial mt-1 text-lg font-bold text-[#0f2942] sm:text-xl">
+            <h2
+              id="share-modal-title"
+              className="font-editorial mt-1 text-lg font-bold text-[#0f2942] sm:text-xl"
+            >
               {title}
             </h2>
           </div>

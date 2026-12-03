@@ -1,6 +1,14 @@
 'use client';
 
-import { ArrowLeft, Film, Heart, Share2, Users } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Film,
+  GraduationCap,
+  Heart,
+  Share2,
+  Users,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { formatTeamLabel, resolveVideoSource } from '@/lib/paths';
@@ -9,12 +17,22 @@ import { CommentsSection } from './CommentsSection';
 import { PosterViewer } from './PosterViewer';
 import { ShareModal } from './ShareModal';
 
+export interface AdjacentBooth {
+  slug: string;
+  boothNumber: number;
+  projectTitle: string;
+}
+
 export function ProjectRoomClient({
   project,
   settings,
+  prevProject = null,
+  nextProject = null,
 }: {
   project: Project;
   settings: ExhibitionSettings;
+  prevProject?: AdjacentBooth | null;
+  nextProject?: AdjacentBooth | null;
 }) {
   const [applauded, setApplauded] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -40,6 +58,7 @@ export function ProjectRoomClient({
   const boothLabel = `Booth #${String(project.boothNumber).padStart(2, '0')}`;
   const video = resolveVideoSource(project.videoType, project.videoUrl);
   const posterImageUrl = project.posterType === 'image' ? project.posterUrl : null;
+  const displayMentor = project.mentorName || settings.mentorName;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -78,6 +97,12 @@ export function ProjectRoomClient({
                 <Users className="h-4 w-4 text-blue-700" />
                 {formatTeamLabel(project.teamName)}
               </span>
+              {displayMentor && (
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                  <GraduationCap className="h-4 w-4 text-blue-700" />
+                  <span>Mentor: {displayMentor}</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -85,6 +110,7 @@ export function ProjectRoomClient({
           <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0">
             <button
               type="button"
+              aria-pressed={applauded}
               onClick={toggleApplause}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
                 applauded
@@ -188,7 +214,7 @@ export function ProjectRoomClient({
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {project.members.map((member, i) => (
                 <div
-                  key={i}
+                  key={`${member.name}-${member.rollNo || i}`}
                   className="flex items-center gap-3 rounded-xl border border-slate-200/90 bg-slate-50/70 p-3.5"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0f2942] text-sm font-bold text-white">
@@ -231,6 +257,54 @@ export function ProjectRoomClient({
 
       {/* Visitor Q&A Section */}
       <CommentsSection project={project} config={settings.comments} />
+
+      {/* Adjacent Booth Navigation */}
+      {(prevProject || nextProject) && (
+        <nav
+          aria-label="Adjacent exhibition rooms"
+          className="mt-8 grid gap-4 sm:grid-cols-2"
+        >
+          {prevProject ? (
+            <Link
+              href={`/projects/${prevProject.slug}/`}
+              className="academic-card group flex items-center gap-3 rounded-2xl p-4 transition hover:border-blue-300 hover:shadow-md"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0f2942] transition group-hover:bg-blue-50 group-hover:text-blue-700">
+                <ArrowLeft className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Previous — Booth #{String(prevProject.boothNumber).padStart(2, '0')}
+                </div>
+                <div className="font-editorial truncate text-sm font-bold text-[#0f2942] group-hover:text-blue-700">
+                  {prevProject.projectTitle}
+                </div>
+              </div>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+
+          {nextProject && (
+            <Link
+              href={`/projects/${nextProject.slug}/`}
+              className="academic-card group flex items-center justify-between gap-3 rounded-2xl p-4 text-right transition hover:border-blue-300 hover:shadow-md"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Next — Booth #{String(nextProject.boothNumber).padStart(2, '0')}
+                </div>
+                <div className="font-editorial truncate text-sm font-bold text-[#0f2942] group-hover:text-blue-700">
+                  {nextProject.projectTitle}
+                </div>
+              </div>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0f2942] transition group-hover:bg-blue-50 group-hover:text-blue-700">
+                <ArrowRight className="h-4 w-4" />
+              </div>
+            </Link>
+          )}
+        </nav>
+      )}
 
       {/* Social Media & Instagram QR Story Share Modal */}
       <ShareModal

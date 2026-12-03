@@ -27,6 +27,8 @@ function run() {
   assertFileExists('.nojekyll');
   assertFileExists('index.html');
   assertFileExists('404.html');
+  assertFileExists('robots.txt');
+  assertFileExists('sitemap.xml');
   assertFileExists('media/og-banner.png');
 
   // Ensure registration & admin pages are fully removed
@@ -38,6 +40,8 @@ function run() {
 
   const hallHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
   assert.ok(hallHtml.includes(catalog.settings.title), 'Home page includes exhibition title');
+  assert.ok(hallHtml.includes('og:image'), 'Home page includes Open Graph image tag');
+  assert.ok(hallHtml.includes('twitter:card'), 'Home page includes Twitter card meta tag');
   if (catalog.settings.subtitle) {
     assert.ok(hallHtml.includes(catalog.settings.subtitle), 'Home page includes exhibition subtitle');
   }
@@ -49,6 +53,24 @@ function run() {
   }
   if (catalog.settings.mentorName) {
     assert.ok(hallHtml.includes(catalog.settings.mentorName), 'Home page includes mentor name');
+  }
+
+  // Verify every stylesheet and script reference resolves inside out/ with expectedBasePath
+  const assetRefs = [
+    ...hallHtml.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g),
+    ...hallHtml.matchAll(/<script[^>]+src="([^"]+)"/g),
+  ].map((m) => m[1]);
+  assert.ok(assetRefs.length > 0, 'Home page includes CSS/JS assets');
+  for (const ref of assetRefs) {
+    if (/^https?:\/\//i.test(ref)) continue;
+    if (expectedBasePath) {
+      assert.ok(
+        ref.startsWith(`${expectedBasePath}/`),
+        `Asset ref "${ref}" must start with basePath "${expectedBasePath}/"`
+      );
+    }
+    const rel = expectedBasePath ? ref.slice(expectedBasePath.length) : ref;
+    assertFileExists(rel.replace(/^\/+/, ''));
   }
 
   if (expectedBasePath) {

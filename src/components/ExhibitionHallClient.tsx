@@ -6,6 +6,7 @@ import {
   BookOpen,
   Building2,
   FileText,
+  Film,
   GraduationCap,
   Search,
   Share2,
@@ -44,6 +45,14 @@ export function ExhibitionHallClient({
         return false;
       }
       if (!q) return true;
+      const paddedBooth = String(p.boothNumber).padStart(2, '0');
+      const inBooth =
+        `booth #${paddedBooth}`.includes(q) ||
+        `booth ${paddedBooth}`.includes(q) ||
+        `booth ${p.boothNumber}`.includes(q) ||
+        `#${paddedBooth}`.includes(q) ||
+        paddedBooth === q ||
+        String(p.boothNumber) === q;
       const inTitle = p.projectTitle.toLowerCase().includes(q);
       const inTeam = p.teamName.toLowerCase().includes(q);
       const inAbstract = p.abstract.toLowerCase().includes(q);
@@ -51,7 +60,7 @@ export function ExhibitionHallClient({
       const inMembers = p.members.some(
         (m) => m.name.toLowerCase().includes(q) || m.rollNo.toLowerCase().includes(q)
       );
-      return inTitle || inTeam || inAbstract || inTag || inMembers;
+      return inBooth || inTitle || inTeam || inAbstract || inTag || inMembers;
     });
   }, [initialProjects, search, selectedTag]);
 
@@ -130,17 +139,19 @@ export function ExhibitionHallClient({
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="search"
+            aria-label="Search exhibition booths"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search projects, teams, student names, or roll numbers..."
+            placeholder="Search booths, projects, students, or roll numbers..."
             className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
           />
         </div>
 
         {availableTags.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by topic">
             <button
               type="button"
+              aria-pressed={selectedTag === 'ALL'}
               onClick={() => setSelectedTag('ALL')}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 selectedTag === 'ALL'
@@ -148,12 +159,13 @@ export function ExhibitionHallClient({
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-[#0f2942]'
               }`}
             >
-              All Rooms
+              All Rooms ({initialProjects.length})
             </button>
             {availableTags.map((tag) => (
               <button
                 key={tag}
                 type="button"
+                aria-pressed={selectedTag === tag}
                 onClick={() => setSelectedTag(tag)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedTag === tag
@@ -167,6 +179,25 @@ export function ExhibitionHallClient({
           </div>
         )}
       </section>
+
+      {(search.trim() || selectedTag !== 'ALL') && initialProjects.length > 0 && (
+        <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+          <span>
+            Showing <strong className="text-[#0f2942]">{filteredProjects.length}</strong> of{' '}
+            {initialProjects.length} exhibition booths
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setSearch('');
+              setSelectedTag('ALL');
+            }}
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
 
       {/* Exhibition Booth Grid */}
       {initialProjects.length === 0 ? (
@@ -184,7 +215,9 @@ export function ExhibitionHallClient({
       ) : filteredProjects.length === 0 ? (
         <section className="academic-card mt-10 rounded-2xl p-10 text-center">
           <p className="text-sm font-medium text-slate-600">
-            No project rooms match &ldquo;{search}&rdquo;.
+            {search.trim()
+              ? `No project rooms match "${search.trim()}"${selectedTag !== 'ALL' ? ` in ${selectedTag}` : ''}.`
+              : `No project rooms found in ${selectedTag}.`}
           </p>
           <button
             type="button"
@@ -202,6 +235,7 @@ export function ExhibitionHallClient({
           {filteredProjects.map((project) => {
             const boothLabel = `Booth #${String(project.boothNumber).padStart(2, '0')}`;
             const isPdfPoster = project.posterType === 'pdf';
+            const hasVideo = Boolean(project.videoUrl && project.videoUrl.trim());
             const posterSrc = withBasePath(project.posterUrl);
 
             return (
@@ -215,10 +249,18 @@ export function ExhibitionHallClient({
                   <span className="rounded-lg bg-[#0f2942] px-2.5 py-1 text-xs font-bold tracking-wider text-white shadow-2xs">
                     {boothLabel}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-2xs">
-                    <FileText className="h-3 w-3 text-blue-700" />
-                    Project Poster
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {hasVideo && (
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-800 shadow-2xs">
+                        <Film className="h-3 w-3 text-emerald-700" />
+                        Video
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-2xs">
+                      <FileText className="h-3 w-3 text-blue-700" />
+                      {isPdfPoster ? 'PDF Poster' : 'Poster'}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Booth Poster Preview Stage */}
@@ -279,7 +321,7 @@ export function ExhibitionHallClient({
                   {/* Card Footer */}
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5">
                     <span className="truncate text-xs font-medium text-slate-500">
-                      Poster &amp; Video Booth
+                      {hasVideo ? 'Poster & Demo Video' : 'Project Poster Booth'}
                     </span>
 
                     <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#0f2942] transition group-hover:translate-x-0.5 group-hover:text-blue-700">

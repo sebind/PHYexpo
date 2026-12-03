@@ -26,14 +26,25 @@ export function PosterViewer({
   const [zoom, setZoom] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxZoom, setLightboxZoom] = useState(1);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+    setZoom(1);
+  }, [posterUrl]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxOpen]);
 
   const resolvedUrl = withBasePath(posterUrl);
@@ -132,6 +143,14 @@ export function PosterViewer({
               className="h-full w-full border-0"
             />
           </div>
+        ) : imgError ? (
+          <div className="flex h-[420px] flex-col items-center justify-center bg-slate-100/90 p-6 text-center text-sm text-slate-500">
+            <FileText className="mb-2 h-8 w-8 text-slate-300" />
+            <p className="font-semibold text-slate-700">Poster preview unavailable</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Use the Download button above to view the poster file directly.
+            </p>
+          </div>
         ) : (
           <div className="relative max-h-[640px] overflow-auto bg-slate-100/90 p-4">
             <div
@@ -142,6 +161,7 @@ export function PosterViewer({
               <img
                 src={resolvedUrl}
                 alt={`${projectTitle} Poster`}
+                onError={() => setImgError(true)}
                 onClick={() => {
                   if (zoom === 1) {
                     setLightboxZoom(1);
@@ -158,8 +178,11 @@ export function PosterViewer({
       </div>
 
       {/* Fullscreen Image Lightbox */}
-      {lightboxOpen && !isPdf && (
+      {lightboxOpen && !isPdf && !imgError && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${projectTitle} fullscreen poster inspection`}
           className="fixed inset-0 z-50 flex flex-col bg-slate-900/80 backdrop-blur-sm"
           onClick={() => setLightboxOpen(false)}
         >
@@ -176,7 +199,10 @@ export function PosterViewer({
                 onClick={() =>
                   setLightboxZoom((z) => Math.max(0.5, Number((z - 0.25).toFixed(2))))
                 }
-                className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100"
+                disabled={lightboxZoom <= 0.5}
+                title="Zoom out"
+                aria-label="Zoom out fullscreen poster"
+                className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-40"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
@@ -186,10 +212,24 @@ export function PosterViewer({
               <button
                 type="button"
                 onClick={() => setLightboxZoom((z) => Math.min(4, Number((z + 0.25).toFixed(2))))}
-                className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100"
+                disabled={lightboxZoom >= 4}
+                title="Zoom in"
+                aria-label="Zoom in fullscreen poster"
+                className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-40"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>
+              {lightboxZoom !== 1 && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxZoom(1)}
+                  title="Reset zoom"
+                  aria-label="Reset fullscreen zoom"
+                  className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              )}
               <a
                 href={resolvedUrl}
                 download

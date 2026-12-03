@@ -65,6 +65,7 @@ function CusdisEmbed({
   useEffect(() => {
     if (!pageUrl || !containerRef.current) return;
     const cleanHost = host.replace(/\/+$/, '');
+    if (!/^https:\/\//i.test(cleanHost)) return;
     const container = containerRef.current;
     container.innerHTML = '';
 
@@ -283,6 +284,7 @@ export function CommentsSection({
                 type="button"
                 onClick={() => handleDeleteLocal(item.id)}
                 title="Remove comment"
+                aria-label="Remove comment"
                 className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -382,14 +384,19 @@ export function CommentsSection({
 
             <div className="grid gap-3 sm:grid-cols-12">
               <div className="sm:col-span-6">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                <label
+                  htmlFor="qa-author-name"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600"
+                >
                   Your Name *
                 </label>
                 <div className="relative mt-1">
                   <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <input
+                    id="qa-author-name"
                     type="text"
                     required
+                    maxLength={80}
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="Enter your name to post a question"
@@ -412,9 +419,14 @@ export function CommentsSection({
             </div>
 
             <div className="mt-3">
+              <label htmlFor="qa-comment-body" className="sr-only">
+                Question or comment
+              </label>
               <textarea
+                id="qa-comment-body"
                 rows={3}
                 required
+                maxLength={2000}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder={

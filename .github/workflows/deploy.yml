@@ -1,4 +1,4 @@
-name: Deploy ProPhys26 Exhibition to GitHub Pages
+name: Deploy PhysXpo Exhibition to GitHub Pages
 
 on:
   push:
@@ -36,8 +36,14 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Typecheck TypeScript & synced catalog
+        run: npm run typecheck
+
       - name: Build static site for GitHub Pages
-        run: npm run build
+        run: |
+          echo "Resolved Pages base_path: $NEXT_PUBLIC_BASE_PATH"
+          echo "Resolved Pages site_url:  $NEXT_PUBLIC_SITE_URL"
+          npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
